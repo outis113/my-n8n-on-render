@@ -1,18 +1,21 @@
-services:
+رservices:
   - type: web
+    name: n8n-service
     plan: free
     runtime: image
-    name: n8n-service
     image:
       url: docker.io/n8nio/n8n:latest
 
     envVars:
+      # کلید رمزنگاری (خود Render برات می‌سازه)
       - key: N8N_ENCRYPTION_KEY
         generateValue: true
 
+      # نوع دیتابیس
       - key: DB_TYPE
         value: postgres
       
+      # اتصال به دیتابیس پستگرس که پایین تعریف شده
       - key: DB_POSTGRESDB_DATABASE
         fromDatabase:
           name: n8n-db
@@ -29,6 +32,14 @@ services:
         fromDatabase:
           name: n8n-db
           property: user
+
+      # فعال‌سازی Basic Auth برای ورود امن
+      - key: N8N_BASIC_AUTH_ACTIVE
+        value: "true"
+      - key: N8N_BASIC_AUTH_USER
+        value: "admin"
+      - key: N8N_BASIC_AUTH_PASSWORD
+        value: "M71727374"
 
 databases:
   - name: n8n-db
